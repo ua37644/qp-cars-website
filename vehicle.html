@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090909">
+<title>Vehicle Details | QP CARS</title>
+<style>
+:root{--gold:#d7b45a;--bg:#090909;--panel:#151515;--muted:#b9b9b9;--line:#302817}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:#f6f6f6;line-height:1.5}
+header{background:#080808;border-bottom:1px solid var(--line)}.nav,.wrap{max-width:1050px;margin:auto}.nav{padding:16px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px}.brand{font-size:1.4rem;font-weight:900;letter-spacing:2px}.brand span,.eyebrow,.price{color:var(--gold)}a{color:var(--gold)}.back{color:#eee;text-decoration:none}
+main{padding:35px 20px}.eyebrow{text-transform:uppercase;letter-spacing:3px;font-size:.8rem;font-weight:bold}.layout{display:grid;grid-template-columns:1.2fr 1fr;gap:28px;margin-top:18px}.photo{background:#181818;border:1px solid #333;border-radius:12px;overflow:hidden;min-height:280px}.photo img{width:100%;height:100%;max-height:540px;object-fit:cover;display:block}.panel{background:var(--panel);border:1px solid #2a2a2a;border-radius:12px;padding:24px}h1{font-size:clamp(1.8rem,5vw,3rem);line-height:1.1;margin:8px 0 14px}.muted{color:var(--muted)}.price{font-size:1.6rem;font-weight:bold;margin:18px 0}.btn{display:inline-block;border-radius:6px;padding:12px 17px;text-decoration:none;font-weight:bold;background:var(--gold);color:#111;margin-top:10px}.sold{display:inline-block;background:var(--gold);color:#111;font-weight:900;letter-spacing:2px;padding:7px 12px;border-radius:4px}.specs{border-top:1px solid #333;border-bottom:1px solid #333;padding:13px 0;margin:18px 0;color:#ddd}
+@media(max-width:700px){.layout{grid-template-columns:1fr}.nav{align-items:flex-start;flex-direction:column}}
+</style>
+</head>
+<body>
+<header><div class="nav"><div class="brand">QP <span>CARS</span></div><a class="back" href="index.html#stock">← Back to cars</a></div></header>
+<main><div class="wrap" id="vehicle"><p class="muted">Loading vehicle details…</p></div></main>
+<script>
+const vehicles={
+volvo:{name:"2006 Volvo XC90",image:"IMG_0023.jpeg",alt:"Volvo XC90",specs:"178,000 miles",description:"A spacious and practical SUV, offering a comfortable drive and plenty of room for everyday journeys. Contact QP CARS for further information or to arrange a viewing.",price:"£1,290",sold:false,message:"Hi QP CARS, I am interested in the 2006 Volvo XC90."},
+audi:{name:"2007 Audi A3 1.9 TDI Sportback",image:"CB13CA58-EF76-4B8F-A834-3F3EC8BA1942.png",alt:"Dark blue Audi A3 Sportback",specs:"5-door · Dark blue · Diesel",description:"This vehicle has now been sold. Thank you for your interest in QP CARS.",price:"SOLD",sold:true}
+};
+const key=new URLSearchParams(location.search).get("car");
+const car=vehicles[key];
+const root=document.getElementById("vehicle");
+if(!car){root.innerHTML='<p>Vehicle not found. <a href="index.html#stock">Return to our cars</a>.</p>';}
+else{
+document.title=car.name+" | QP CARS";
+root.innerHTML='<div class="eyebrow">QP CARS · Vehicle details</div><div class="layout"><div class="photo"><img src="'+car.image+'" alt="'+car.alt+'"></div><section class="panel"><h1>'+car.name+'</h1>'+(car.sold?'<span class="sold">SOLD</span>':'')+'<div class="specs">'+car.specs+'</div><p class="muted">'+car.description+'</p><div class="price">'+car.price+'</div>'+(car.sold?'':'<a class="btn" href="https://wa.me/447521860119?text='+encodeURIComponent(car.message)+'" target="_blank" rel="noopener">Enquire on WhatsApp</a>')+'</section></div>';
+}
+</script>
+</body>
+</html>
